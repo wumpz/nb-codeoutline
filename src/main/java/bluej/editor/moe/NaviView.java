@@ -54,6 +54,9 @@ import javax.swing.text.Position.Bias;
 import bluej.Config;
 import de.markiewb.netbeans.plugins.outline.ColorAndFontProvider;
 import java.util.logging.Logger;
+import javax.swing.SwingUtilities;
+import javax.swing.text.JTextComponent;
+import org.netbeans.api.editor.fold.FoldHierarchy;
 
 /**
  * "NaviView" component. Displays a miniature version of the document in the editor, and allows moving
@@ -81,12 +84,28 @@ public class NaviView extends JPanel implements AdjustmentListener
     
     private BufferedImage imgBuffer;
     private int prefViewHeight;
+		private final FoldHierarchy foldHierarchy;
+		private final JTextComponent textComponent;
     
-    public NaviView(Document document, JScrollBar scrollBar)
+    public NaviView(JTextComponent textComponent, JScrollBar scrollBar)
     {
         this.scrollBar = scrollBar;
         editorPane = new NVDrawPane(this);
-        
+        this.document = textComponent.getDocument();
+				this.foldHierarchy = FoldHierarchy.get(textComponent);
+				
+				this.foldHierarchy.addFoldHierarchyListener(e -> {
+					SwingUtilities.invokeLater(() -> {
+							foldHierarchy.render(() -> {
+									imgBuffer = null;
+									prefViewHeight = calculateFoldAwareHeight();
+									revalidate();
+									repaint();
+							});
+					});
+				});
+				
+				this.textComponent = textComponent;
         setDocument(document);
         
         setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
@@ -94,6 +113,16 @@ public class NaviView extends JPanel implements AdjustmentListener
         setFocusable(true);
         ToolTipManager.sharedInstance().registerComponent(this);
     }
+		
+		private int calculateFoldAwareHeight() {
+				foldHierarchy.lock();
+				try {
+						View view = textComponent.getUI().getRootView(textComponent);
+						return Math.max(1, (int) view.getPreferredSpan(View.Y_AXIS));
+				} finally {
+						foldHierarchy.unlock();
+				}
+		}
     
     /**
      * Set the document displayed in this NaviView.
@@ -346,6 +375,7 @@ public class NaviView extends JPanel implements AdjustmentListener
     {
         int myHeight = imgBuffer.getHeight();
         View view = editorPane.getUI().getRootView(editorPane);
+				// View view = textComponent.getUI().getRootView(textComponent);
 
         Color background = ColorAndFontProvider.getBackgroundColor(editorPane);
         

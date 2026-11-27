@@ -27,8 +27,7 @@ import java.util.prefs.PreferenceChangeListener;
 import java.util.prefs.Preferences;
 import javax.swing.BorderFactory;
 import javax.swing.JScrollBar;
-import javax.swing.border.BevelBorder;
-import javax.swing.text.Document;
+import javax.swing.text.JTextComponent;
 import org.netbeans.api.editor.mimelookup.MimeLookup;
 import org.netbeans.api.editor.mimelookup.MimePath;
 import org.openide.filesystems.FileObject;
@@ -42,8 +41,8 @@ import org.openide.util.WeakListeners;
  */
 public class NaviViewExt extends NaviView implements PreferenceChangeListener {
 
-    public NaviViewExt(Document document, JScrollBar scrollBar) {
-        super(document, scrollBar);
+    public NaviViewExt(JTextComponent textComponent, JScrollBar scrollBar) {
+        super(textComponent, scrollBar);
         this.setBorder(BorderFactory.createEmptyBorder());
 
         {

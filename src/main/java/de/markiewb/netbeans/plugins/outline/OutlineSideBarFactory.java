@@ -54,8 +54,7 @@ public class OutlineSideBarFactory implements org.netbeans.spi.editor.SideBarFac
         if (parent instanceof JScrollPane && null != jtc.getDocument()) {
 
             JScrollPane scrollPane = (JScrollPane) parent;
-
-            return new NaviViewExt(jtc.getDocument(), scrollPane.getVerticalScrollBar());
+            return new NaviViewExt(jtc, scrollPane.getVerticalScrollBar());
         }
         return null;
 
