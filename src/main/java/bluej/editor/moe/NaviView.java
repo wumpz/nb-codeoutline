@@ -70,8 +70,7 @@ public class NaviView extends JPanel implements AdjustmentListener {
 	private static final int frw = 0;  // frame width
 
 	private Document document;
-	private final JEditorPane editorPane;
-
+	
 	private final JScrollBar scrollBar;
 
 	/**
@@ -93,7 +92,6 @@ public class NaviView extends JPanel implements AdjustmentListener {
 
 	public NaviView(JTextComponent textComponent, JScrollBar scrollBar) {
 		this.scrollBar = scrollBar;
-		editorPane = new NVDrawPane(this);
 		this.document = textComponent.getDocument();
 		this.foldHierarchy = FoldHierarchy.get(textComponent);
 
@@ -135,7 +133,6 @@ public class NaviView extends JPanel implements AdjustmentListener {
 	public void setDocument(Document document) {
 		scrollBar.removeAdjustmentListener(this);
 		this.document = document;
-		editorPane.setDocument(document);
 		scrollBar.addAdjustmentListener(this);
 		documentChangedLength();
 	}
@@ -144,7 +141,7 @@ public class NaviView extends JPanel implements AdjustmentListener {
 	 * Get the document displayed by this NaviView.
 	 */
 	private Document getDocument() {
-		return document;
+		return document;						
 	}
 
 	/**
@@ -216,23 +213,10 @@ public class NaviView extends JPanel implements AdjustmentListener {
 		return pos;
 	}
 
-	/**
-	 * Repaint model co-ordinates. The given lines will be translated to the NaviView component's co-ordinate space.
-	 *
-	 * @param top The topmost line to repaint
-	 * @param bottom The lowest (numerically higher) line to repaint
-	 */
-	public void repaintModel(int top, int bottom) {
-		if (editorPane == null || imgBuffer == null) {
-			return;
-		}
-
-		refreshBuffer();
-	}
-
 	/* (non-Javadoc)
      * @see java.awt.event.AdjustmentListener#adjustmentValueChanged(java.awt.event.AdjustmentEvent)
 	 */
+	@Override
 	public void adjustmentValueChanged(AdjustmentEvent e) {
 		Insets insets = getInsets();
 		int height = Math.min(prefViewHeight, getHeight() - insets.top - insets.bottom - 2 * frw);
@@ -340,7 +324,7 @@ public class NaviView extends JPanel implements AdjustmentListener {
 		int myHeight = imgBuffer.getHeight();
 		View view = textComponent.getUI().getRootView(textComponent);
 
-		Color background = ColorAndFontProvider.getBackgroundColor(editorPane);
+		Color background = ColorAndFontProvider.getBackgroundColor(textComponent);
 
 		try {
 
@@ -510,7 +494,7 @@ public class NaviView extends JPanel implements AdjustmentListener {
 
 		g.drawImage(imgBuffer, insets.left + frw, insets.top + frw, null);
 
-		Color background = ColorAndFontProvider.getBackgroundColor(editorPane);
+		Color background = ColorAndFontProvider.getBackgroundColor(textComponent);
 
 		int lx = insets.left;
 		int rx = getWidth() - insets.right;
@@ -526,7 +510,7 @@ public class NaviView extends JPanel implements AdjustmentListener {
 		g.fillRect(lx, docHeight + frw + insets.top, rx - lx, myHeight - docHeight + frw);
 
 		// Darken the area outside the viewport (above)
-		g.setColor(ColorAndFontProvider.getHighlightColor(editorPane));
+		g.setColor(ColorAndFontProvider.getHighlightColor(textComponent));
 		if (topV > clipBounds.y) {
 			g.fillRect(clipBounds.x, clipBounds.y, clipBounds.width, topV - clipBounds.y);
 		}
