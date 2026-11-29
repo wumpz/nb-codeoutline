@@ -3,7 +3,7 @@
 <filesystem>
     <folder name="Editors">
         <folder name="SideBar">
-            <file name="de-markiewb-netbeans-plugins-outline-OutlineSideBarFactory.instance">
+            <file name="io-github-wumpz-netbeans-plugins-outline-OutlineSideBarFactory.instance">
                 <attr name="position" intvalue="10000"/>
                 <attr name="location" stringvalue="East"/>
                 <attr name="scrollable" boolvalue="false"/>

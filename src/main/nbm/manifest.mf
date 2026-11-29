@@ -1,5 +1,5 @@
 Manifest-Version: 1.0
-OpenIDE-Module-Localizing-Bundle: de/markiewb/netbeans/plugins/outline/Bundle.properties
-OpenIDE-Module-Layer: de/markiewb/netbeans/plugins/outline/layer.xml
+OpenIDE-Module-Localizing-Bundle: io/github/wumpz/netbeans/plugins/outline/Bundle.properties
+OpenIDE-Module-Layer: io/github/wumpz/netbeans/plugins/outline/layer.xml
 OpenIDE-Module-Display-Category: Editing
 
