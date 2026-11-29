@@ -19,7 +19,7 @@
  This file is subject to the Classpath exception as provided in the  
  LICENSE.txt file that accompanied this code.
  */
-package bluej.editor.moe;
+package de.markiewb.netbeans.plugins.outline;
 
 import java.awt.Color;
 import java.awt.Cursor;
@@ -52,6 +52,7 @@ import javax.swing.text.Position.Bias;
 import de.markiewb.netbeans.plugins.outline.ColorAndFontProvider;
 import java.util.logging.Logger;
 import javax.swing.SwingUtilities;
+import javax.swing.Timer;
 import javax.swing.text.JTextComponent;
 import org.netbeans.api.editor.fold.FoldHierarchy;
 
@@ -84,20 +85,24 @@ public class NaviView extends JPanel implements AdjustmentListener {
 	private BufferedImage imgBuffer;
 	private int prefViewHeight;
 	private final FoldHierarchy foldHierarchy;
+	private final Timer foldRefreshTimer;
 	private final JTextComponent textComponent;
 
 	public NaviView(JTextComponent textComponent, JScrollBar scrollBar) {
 		this.scrollBar = scrollBar;
 		this.document = textComponent.getDocument();
+		
 		this.foldHierarchy = FoldHierarchy.get(textComponent);
+		this.foldRefreshTimer = new Timer(150, e -> refreshAfterFoldChange());
+		this.foldRefreshTimer.setRepeats(false);
 
 		this.foldHierarchy.addFoldHierarchyListener(e -> {
 			SwingUtilities.invokeLater(() -> {
 				foldHierarchy.render(() -> {
-					imgBuffer = null;
-					prefViewHeight = calculateFoldAwareHeight();
-					revalidate();
-					repaint();
+					
+					foldRefreshTimer.restart();
+					
+					
 				});
 			});
 		});
@@ -112,13 +117,19 @@ public class NaviView extends JPanel implements AdjustmentListener {
 	}
 
 	private int calculateFoldAwareHeight() {
-		foldHierarchy.lock();
-		try {
+		int[] height = new int[1];
+		document.render(() -> foldHierarchy.render(() -> {
 			View view = textComponent.getUI().getRootView(textComponent);
-			return Math.max(1, (int) view.getPreferredSpan(View.Y_AXIS));
-		} finally {
-			foldHierarchy.unlock();
-		}
+			height[0] = Math.max(1, (int) view.getPreferredSpan(View.Y_AXIS));
+		}));
+		return height[0];
+	}
+
+	private void refreshAfterFoldChange() {
+		prefViewHeight = calculateFoldAwareHeight();
+		imgBuffer = null;
+		revalidate();
+		repaint();
 	}
 
 	/**

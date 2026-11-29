@@ -18,7 +18,6 @@
 package de.markiewb.netbeans.plugins.outline;
 
 import de.markiewb.netbeans.plugins.outline.options.Options;
-import bluej.editor.moe.NaviView;
 import de.markiewb.netbeans.plugins.outline.options.CodeoutlineOptionsPanel;
 import java.awt.Dimension;
 import java.io.IOException;
