@@ -69,7 +69,7 @@ public class NaviViewExt extends NaviView implements PreferenceChangeListener {
          * <filesystem>
          * <folder name="Editors">
          * <folder name="SideBar">
-         * <file name="de-markiewb-netbeans-plugins-outline-OutlineSideBarFactory.instance">
+         * <file name="io-github-wumpz-netbeans-plugins-outline-OutlineSideBarFactory.instance">
          * <attr name="position" intvalue="10000"/>
          * <attr name="location" stringvalue="East"/>
          * <attr name="scrollable" boolvalue="false"/>
@@ -81,7 +81,7 @@ public class NaviViewExt extends NaviView implements PreferenceChangeListener {
          */
         try {
 
-            FileObject configFile = FileUtil.getConfigFile("Editors/SideBar/de-markiewb-netbeans-plugins-outline-OutlineSideBarFactory.instance");
+            FileObject configFile = FileUtil.getConfigFile("Editors/SideBar/io-github-wumpz-netbeans-plugins-outline-OutlineSideBarFactory.instance");
             Options.Position position = Options.getPosition();
             switch (position) {
                 case LEFT:

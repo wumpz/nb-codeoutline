@@ -314,8 +314,6 @@ public class NaviView extends JPanel implements AdjustmentListener {
 			Graphics2D g = imgBuffer.createGraphics();
 
 			if (prefViewHeight > myHeight) {
-				// scale!
-				//potential bugfix: https://github.com/markiewb/nb-codeoutline/issues/11
 				int width = Math.min(imgBuffer.getWidth() * prefViewHeight / myHeight, 400);
 				int ytop = top * prefViewHeight / myHeight;
 				int ybtm = (bottom * prefViewHeight + myHeight - 1) / myHeight;
