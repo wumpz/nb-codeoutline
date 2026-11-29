@@ -98,12 +98,9 @@ public class NaviView extends JPanel implements AdjustmentListener {
 
 		this.foldHierarchy.addFoldHierarchyListener(e -> {
 			SwingUtilities.invokeLater(() -> {
-				foldHierarchy.render(() -> {
+				foldHierarchy.render(() -> 
 					
-					foldRefreshTimer.restart();
-					
-					
-				});
+					foldRefreshTimer.restart());
 			});
 		});
 
