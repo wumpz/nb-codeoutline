@@ -26,7 +26,6 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.Image;
 import java.awt.Insets;
 import java.awt.Point;
 import java.awt.Rectangle;
@@ -43,7 +42,6 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
 
-import javax.swing.JEditorPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollBar;
 import javax.swing.ToolTipManager;
@@ -51,7 +49,6 @@ import javax.swing.text.Document;
 import javax.swing.text.View;
 import javax.swing.text.Position.Bias;
 
-import bluej.Config;
 import de.markiewb.netbeans.plugins.outline.ColorAndFontProvider;
 import java.util.logging.Logger;
 import javax.swing.SwingUtilities;
@@ -66,7 +63,6 @@ import org.netbeans.api.editor.fold.FoldHierarchy;
  */
 public class NaviView extends JPanel implements AdjustmentListener {
 
-	private static final Image frame = Config.getFixedImageAsIcon("naviview-frame.png").getImage();
 	private static final int frw = 0;  // frame width
 
 	private Document document;
@@ -532,29 +528,6 @@ public class NaviView extends JPanel implements AdjustmentListener {
 							clipBounds.y + clipBounds.height - docBottom);
 		}
 
-		// Draw a border around the visible area
-		int fx1 = lx;
-		int fy1 = topV - frw;
-		int fx2 = rx;
-		int fy2 = bottomV;
-
-		int fh = frame.getHeight(null);
-		int fw = frame.getWidth(null);
-
-		// top - left corner, straight, right corner
-		g.drawImage(frame, fx1, fy1, fx1 + 5, fy1 + 5, 0, 0, 5, 5, null);
-		g.drawImage(frame, fx1 + 5, fy1, fx2 - 5, fy1 + 5, 5, 0, fw - 5, 5, null);
-		g.drawImage(frame, fx2 - 5, fy1, fx2, fy1 + 5, fw - 5, 0, fw, 5, null);
-
-		// sides
-		g.drawImage(frame, fx1, fy1 + 5, fx1 + 5, fy2, 0, 5, 5, fh - 5, null);
-		g.drawImage(frame, fx2 - 5, fy1 + 5, fx2, fy2, fw - 5, 5, fw, fh - 5, null);
-
-		// bottom - left corner, straight, right corner
-		g.drawImage(frame, fx1, fy2, fx1 + 5, fy2 + 5, 0, fh - 5, 5, fh, null);
-		g.drawImage(frame, fx1 + 5, fy2, fx2 - 5, fy2 + 5, 5, fh - 5, fw - 5, fh, null);
-		g.drawImage(frame, fx2 - 5, fy2, fx2, fy2 + 5, fw - 5, fh - 5, fw, fh, null);
-
 		if (!tops.isEmpty()) {
 			int rtop = tops.get(0);
 			int rbottom = bottoms.get(0);
@@ -572,7 +545,6 @@ public class NaviView extends JPanel implements AdjustmentListener {
 				return;
 			}
 		}
-//        Logger.getLogger("NaviView").severe(String.format("image buffer %sx%s %sx%s", w,h, getWidth(), getHeight()));
 
 		BufferedImage oldImgBuffer = imgBuffer;
 
